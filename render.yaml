@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: garmin-mcp
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.6.0
+      - key: GARMIN_EMAIL
+        sync: false
+      - key: GARMIN_PASSWORD
+        sync: false
+      - key: GARMIN_MFA_CODE
+        sync: false
+      - key: MCP_API_KEY
+        generateValue: true
