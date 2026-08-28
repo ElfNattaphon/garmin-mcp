@@ -70,9 +70,31 @@ function makeServer() {
       },
     },
     async ({ limit, start, type }) => {
-      await ensureGarmin();
-      return asText(await garmin.activities.list({ limit, start, type }));
-    },
+  await ensureGarmin();
+
+  const activities = await garmin.activities.list({
+    limit,
+    start,
+  });
+
+  if (!type) {
+    return asText(activities);
+  }
+
+  const searchType = type.toLowerCase();
+
+  const filtered = activities.filter((activity: any) => {
+    const activityType =
+      activity?.activityType?.typeKey ??
+      activity?.activityType?.typeId ??
+      activity?.activityType ??
+      "";
+
+    return String(activityType).toLowerCase().includes(searchType);
+  });
+
+  return asText(filtered);
+},
   );
 
   server.registerTool(
