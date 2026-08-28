@@ -78,3 +78,19 @@ Exact UI/config syntax depends on the MCP client.
 ## Security
 
 This project is read-only against Garmin. It does not expose workout/weight/calendar mutation tools. Keep the MCP endpoint protected because Garmin data can contain sensitive health and activity information.
+
+
+## Gemini OAuth setup
+
+This build exposes OAuth 2.0 discovery and Authorization Code endpoints for MCP clients that require OAuth.
+
+Render environment variables required for Gemini:
+
+- `PUBLIC_BASE_URL=https://garmin-mcp-j32c.onrender.com`
+- `OAUTH_CLIENT_ID` - choose a client ID, e.g. `garmin-gemini`
+- `OAUTH_CLIENT_SECRET` - long random secret
+- `OAUTH_OWNER_PASSWORD` - password you type on this server's authorization page
+- `OAUTH_TOKEN_SECRET` - another long random secret used to sign tokens
+- `OAUTH_REDIRECT_URIS` - exact redirect URL copied from Gemini (comma-separated if more than one)
+
+In Gemini enter the MCP URL `https://garmin-mcp-j32c.onrender.com/mcp`, then use the same `OAUTH_CLIENT_ID` and `OAUTH_CLIENT_SECRET`. Gemini should discover `/oauth/authorize` and `/oauth/token` via the standard well-known metadata endpoints.
